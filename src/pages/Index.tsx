@@ -387,7 +387,7 @@ export default function Index() {
                 {siteConfig.sideProjects.map((project) => (
                   <article
                     key={project.title}
-                    className="grid gap-4 border-t border-[#2a1b1c]/15 py-6 first:border-t-0 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start sm:gap-8"
+                    className="grid grid-cols-[minmax(0,1fr)_2.5rem] items-center gap-x-4 gap-y-3 border-t border-[#2a1b1c]/15 py-6 first:border-t-0 sm:gap-x-8"
                   >
                     <div className="min-w-0">
                       <h3 className="break-words text-lg font-medium text-[#2a1b1c] sm:text-xl">{project.title}</h3>
@@ -395,7 +395,7 @@ export default function Index() {
                         {project.description}
                       </p>
                     </div>
-                    <div className="flex flex-wrap items-center gap-2 sm:justify-end">
+                    <div className="col-start-1 flex flex-wrap items-center gap-2">
                       {project.tags.map((tag) => (
                         <span
                           key={tag}
@@ -404,18 +404,18 @@ export default function Index() {
                           {tag}
                         </span>
                       ))}
-                      {project.repoUrl ? (
-                        <a
-                          href={project.repoUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="ml-1 inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#2a1b1c] text-[#fff8e6] transition-colors hover:bg-[#6b332d]"
-                          aria-label={`Open ${project.title} repository`}
-                        >
-                          <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                        </a>
-                      ) : null}
                     </div>
+                    {project.repoUrl ? (
+                      <a
+                        href={project.repoUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="col-start-2 row-start-1 row-span-2 inline-flex h-10 w-10 items-center justify-center justify-self-end rounded-full bg-[#2a1b1c] text-[#fff8e6] transition-colors hover:bg-[#6b332d]"
+                        aria-label={`Open ${project.title} repository`}
+                      >
+                        <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                      </a>
+                    ) : null}
                   </article>
                 ))}
               </div>

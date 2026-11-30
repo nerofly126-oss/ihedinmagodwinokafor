@@ -1,4 +1,5 @@
 import {
+  Asterisk,
   ArrowUpRight,
   Github as GithubIcon,
   Linkedin as LinkedinIcon,
@@ -82,7 +83,7 @@ export default function Footer() {
         <div className="relative mt-12 border-t border-white/10 pt-5 sm:mt-16 sm:pt-7">
           <div className="pointer-events-none absolute left-1/2 top-0 z-20 flex h-[4.5rem] w-[4.5rem] -translate-x-1/2 -translate-y-1/2 rotate-[-12deg] flex-col items-center justify-center rounded-full border-[5px] border-[#241818] bg-[#fff19b] text-center text-[0.48rem] font-bold uppercase leading-tight tracking-[0.12em] text-[#241818] sm:h-24 sm:w-24 sm:text-[0.56rem]">
             <span>{siteConfig.role}</span>
-            <span className="my-1 text-base leading-none">✳</span>
+            <Asterisk className="my-1 h-4 w-4" aria-hidden="true" />
             <span>{siteConfig.location}</span>
           </div>
           <p aria-label={siteConfig.name} className="select-none whitespace-nowrap text-center text-[clamp(3.4rem,17.2vw,15rem)] font-black uppercase leading-[0.78] tracking-[-0.095em] text-[#fff8e6]">
