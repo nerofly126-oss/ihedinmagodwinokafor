@@ -1,30 +1,28 @@
 import {
+  ArrowUpRight,
   Github as GithubIcon,
   Linkedin as LinkedinIcon,
   Mail as MailIcon,
 } from "lucide-react";
 import { siteConfig } from "@/lib/site";
 
-const footerLinks = [
+const footerGroups = [
   {
-    label: "LinkedIn",
-    href: siteConfig.linkedinUrl,
-    icon: LinkedinIcon,
+    title: "Explore",
+    links: [
+      { label: "About", href: "#about" },
+      { label: "Selected work", href: "#projects" },
+      { label: "Experience", href: "#experience" },
+      { label: "Back to top", href: "#top" },
+    ],
   },
   {
-    label: "GitHub",
-    href: siteConfig.githubUrl,
-    icon: GithubIcon,
-  },
-  {
-    label: "Mail",
-    href: `mailto:${siteConfig.contactEmail}`,
-    icon: MailIcon,
-  },
-  {
-    label: "WhatsApp",
-    href: `https://wa.me/${siteConfig.whatsappNumber}`,
-    icon: "whatsapp",
+    title: "Connect",
+    links: [
+      { label: "GitHub", href: siteConfig.githubUrl, external: true },
+      { label: "LinkedIn", href: siteConfig.linkedinUrl, external: true },
+      { label: "WhatsApp", href: `https://wa.me/${siteConfig.whatsappNumber}`, external: true },
+    ],
   },
 ];
 
@@ -32,53 +30,68 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer id="footer" className="border-t border-white/10 bg-black text-white">
-      <div className="mx-auto flex max-w-6xl flex-col gap-10 px-6 py-12 sm:px-8 lg:flex-row lg:items-end lg:justify-between lg:px-10">
-        <div className="max-w-2xl">
-          <p className="text-2xl font-medium tracking-[-0.03em] text-white sm:text-3xl">
-            Built for ambitious brands and modern digital products.
-          </p>
-          <p className="mt-2 text-sm uppercase tracking-[0.24em] text-white/45">
-            {siteConfig.role}
-          </p>
-          <p className="mt-5 max-w-xl text-sm leading-7 text-white/60">
-            I help founders and teams shape clean digital experiences with strong visual direction,
-            dependable execution, and product decisions that hold up as the business grows.
-          </p>
-        </div>
+    <footer id="footer" className="relative z-10 bg-[#fff4c4] px-4 py-8 text-[#fff6c8] sm:px-8 sm:py-12">
+      <div className="relative mx-auto max-w-[1440px] overflow-hidden rounded-[1.5rem] bg-[#241818] px-6 pt-8 sm:rounded-[2rem] sm:px-10 sm:pt-10 lg:px-12">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[0.08] [background-image:radial-gradient(#fff_0.6px,transparent_0.7px)] [background-size:5px_5px]" />
+        <div className="relative z-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1.15fr_1.3fr]">
+          <div>
+            <h2 className="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-[#fff19b]">Explore</h2>
+            <ul className="mt-4 space-y-2.5">
+              {footerGroups[0].links.map((link) => (
+                <li key={link.label}><a href={link.href} className="text-xs text-white/65 transition-colors hover:text-white">{link.label}</a></li>
+              ))}
+            </ul>
+          </div>
 
-        <div className="flex w-fit flex-col items-start gap-4 lg:items-end">
-          {footerLinks.map(({ label, href, icon }) => (
-            <a
-              key={label}
-              href={href}
-              target={href.startsWith("http") ? "_blank" : undefined}
-              rel={href.startsWith("http") ? "noreferrer" : undefined}
-              aria-label={label}
-              className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white/85 transition-colors hover:border-white hover:bg-white hover:text-black"
-            >
-              {icon === "whatsapp" ? (
-                <svg
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                  className="h-5 w-5 fill-current"
-                >
-                  <path d="M19.05 4.91A9.82 9.82 0 0 0 12.03 2C6.54 2 2.07 6.46 2.06 11.95c0 1.76.46 3.48 1.33 5L2 22l5.19-1.36a9.93 9.93 0 0 0 4.83 1.23h.01c5.49 0 9.96-4.46 9.97-9.95a9.86 9.86 0 0 0-2.95-7.01Zm-7.02 15.28h-.01a8.3 8.3 0 0 1-4.22-1.15l-.3-.18-3.08.81.82-3-.2-.31a8.27 8.27 0 0 1-1.27-4.4c0-4.57 3.72-8.29 8.3-8.29 2.21 0 4.29.86 5.86 2.43a8.23 8.23 0 0 1 2.44 5.86c0 4.58-3.72 8.3-8.29 8.3Zm4.55-6.2c-.25-.12-1.47-.72-1.7-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.78.97-.14.16-.28.19-.53.06a6.77 6.77 0 0 1-1.99-1.23 7.45 7.45 0 0 1-1.38-1.72c-.14-.25-.02-.38.1-.5.11-.11.25-.28.37-.42.13-.14.17-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.23.25-.86.84-.86 2.05 0 1.21.88 2.39 1 2.56.12.16 1.71 2.61 4.14 3.66.58.25 1.04.41 1.39.52.59.19 1.13.16 1.55.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.14-1.18-.06-.1-.22-.16-.47-.29Z" />
-                </svg>
-              ) : (
-                (() => {
-                  const Icon = icon;
-                  return <Icon className="h-5 w-5" />;
-                })()
-              )}
+          <div>
+            <h2 className="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-[#fff19b]">Connect</h2>
+            <ul className="mt-4 space-y-2.5">
+              {footerGroups[1].links.map((link) => (
+                <li key={link.label}>
+                  <a href={link.href} target={link.external ? "_blank" : undefined} rel={link.external ? "noreferrer" : undefined} className="group inline-flex items-center gap-1 text-xs text-white/65 transition-colors hover:text-white">
+                    {link.label}<ArrowUpRight className="h-3 w-3 opacity-0 transition-opacity group-hover:opacity-100" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h2 className="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-[#fff19b]">Details</h2>
+            <ul className="mt-4 space-y-2.5 text-xs text-white/65">
+              <li>{siteConfig.location}</li>
+              <li>{siteConfig.role}</li>
+              <li>© {currentYear} {siteConfig.name}</li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 className="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-[#fff19b]">Have a project?</h2>
+            <p className="mt-4 max-w-xs text-xs leading-5 text-white/60">{siteConfig.availability}</p>
+            <a href={`https://wa.me/${siteConfig.whatsappNumber}`} target="_blank" rel="noreferrer" className="mt-4 inline-flex min-h-10 items-center justify-between gap-8 rounded-full bg-[#fff8e6] px-4 text-xs font-medium text-[#241818] transition-colors hover:bg-[#fff19b]">
+              Chat on WhatsApp<ArrowUpRight className="h-4 w-4" />
             </a>
-          ))}
+            <div className="mt-4 flex gap-3">
+              <a href={siteConfig.githubUrl} target="_blank" rel="noreferrer" aria-label="GitHub" className="text-[#fff19b]/80 transition-colors hover:text-white"><GithubIcon className="h-4 w-4" /></a>
+              <a href={siteConfig.linkedinUrl} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="text-[#fff19b]/80 transition-colors hover:text-white"><LinkedinIcon className="h-4 w-4" /></a>
+              <a href={`mailto:${siteConfig.contactEmail}`} aria-label="Email" className="text-[#fff19b]/80 transition-colors hover:text-white"><MailIcon className="h-4 w-4" /></a>
+            </div>
+          </div>
         </div>
-      </div>
 
-      <div className="border-t border-white/10">
-        <div className="mx-auto max-w-6xl px-6 py-5 text-xs uppercase tracking-[0.24em] text-white/40 sm:px-8 lg:px-10">
-          © {currentYear} {siteConfig.name}. All rights reserved.
+        <div className="relative mt-12 border-t border-white/10 pt-5 sm:mt-16 sm:pt-7">
+          <div className="pointer-events-none absolute left-1/2 top-0 z-20 flex h-[4.5rem] w-[4.5rem] -translate-x-1/2 -translate-y-1/2 rotate-[-12deg] flex-col items-center justify-center rounded-full border-[5px] border-[#241818] bg-[#fff19b] text-center text-[0.48rem] font-bold uppercase leading-tight tracking-[0.12em] text-[#241818] sm:h-24 sm:w-24 sm:text-[0.56rem]">
+            <span>{siteConfig.role}</span>
+            <span className="my-1 text-base leading-none">✳</span>
+            <span>{siteConfig.location}</span>
+          </div>
+          <p aria-label={siteConfig.name} className="select-none whitespace-nowrap text-center text-[clamp(3.4rem,17.2vw,15rem)] font-black uppercase leading-[0.78] tracking-[-0.095em] text-[#fff8e6]">
+            GODWIN
+          </p>
+          <div className="flex justify-between pb-4 pt-5 text-[0.55rem] font-medium uppercase tracking-[0.16em] text-white/45 sm:pb-5 sm:pt-7">
+            <span>Full-stack developer</span>
+            <a href="#top" className="transition-colors hover:text-white">Back to top ↑</a>
+          </div>
         </div>
       </div>
     </footer>

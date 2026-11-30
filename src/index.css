@@ -1,8 +1,167 @@
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer components {
+  .graffiti-divider {
+    position: relative;
+  }
+
+  .graffiti-divider__word {
+    position: absolute;
+    z-index: 1;
+    display: inline-block;
+    transform: translateX(-50%) rotate(-4deg);
+    color: #000;
+    font-family: 'GraenMetalTrial', 'Grandover', 'Permanent Marker', 'Oswald', sans-serif;
+    font-size: clamp(1.25rem, 5vw, 2.8rem);
+    font-weight: 400;
+    letter-spacing: 0.035em;
+    line-height: 1.2;
+    padding: 0.2em 0 0.3em;
+    white-space: nowrap;
+    max-width: calc(100vw - 2.5rem);
+    text-transform: uppercase;
+    -webkit-text-stroke: 0;
+    text-shadow: none;
+  }
+
+  @media (min-width: 1024px) {
+    .graffiti-divider__word {
+      font-size: clamp(4rem, 7.5vw, 7.5rem);
+      line-height: 1.25;
+      letter-spacing: 0.055em;
+    }
+  }
+
+  .vinyl-player {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    filter: drop-shadow(0 8px 10px rgb(0 0 0 / 0.38));
+    transition: filter 200ms ease, scale 200ms ease;
+  }
+
+  .vinyl-player:hover {
+    scale: 1.06;
+  }
+
+  .vinyl-record {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    display: grid;
+    width: 4.25rem;
+    aspect-ratio: 1;
+    place-items: center;
+    border: 1px solid #494141;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 31% 25%, rgb(255 255 255 / 0.14), transparent 27%),
+      radial-gradient(circle, #0d0c0c 0 3%, transparent 3.3%),
+      repeating-radial-gradient(circle, #393333 0 0.7px, #151313 1px 1.8px, #272222 2.2px 2.8px);
+    box-shadow: inset 0 0 0 3px #1d1919, inset 0 0 0 4px #4b4444, inset 0 0 0 5px #151313;
+    transform: translateY(-50%);
+  }
+
+  @media (min-width: 640px) {
+    .vinyl-record {
+      width: 4.75rem;
+    }
+  }
+
+  .vinyl-player[data-playing="true"] .vinyl-record {
+    animation: vinyl-spin 2.8s linear infinite;
+  }
+
+  .vinyl-label {
+    position: relative;
+    display: grid;
+    width: 31%;
+    aspect-ratio: 1;
+    place-items: center;
+    border: 2px solid #241818;
+    border-radius: 9999px;
+    background: radial-gradient(circle, #fff8e6 0 47%, #d8bd68 48% 100%);
+    box-shadow: 0 0 0 1px rgb(255 248 230 / 0.4), inset 0 0 0 1px #fff8e6;
+  }
+
+  .vinyl-label-name {
+    margin-top: -2px;
+    color: #6b332d;
+    font-family: Oswald, sans-serif;
+    font-size: 0.38rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .vinyl-tonearm-pivot {
+    position: absolute;
+    right: 0.18rem;
+    top: 0.2rem;
+    width: 0.72rem;
+    aspect-ratio: 1;
+    border: 2px solid #aaa49a;
+    border-radius: 50%;
+    background: radial-gradient(circle, #34302e 0 30%, #8b837b 34% 100%);
+    box-shadow: inset 0 0 0 1px #35302e;
+  }
+
+  .vinyl-tonearm {
+    position: absolute;
+    right: 0.48rem;
+    top: 0.75rem;
+    width: 2.1rem;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #d7d0c7, #77716d);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.75);
+    transform: rotate(-57deg);
+    transform-origin: right center;
+    transition: transform 350ms ease;
+  }
+
+  .vinyl-tonearm::after {
+    position: absolute;
+    left: -2px;
+    top: -2px;
+    width: 5px;
+    height: 7px;
+    border-radius: 1px;
+    background: #c4bcb2;
+    content: "";
+    transform: rotate(22deg);
+  }
+
+  .vinyl-player[data-playing="true"] .vinyl-tonearm {
+    transform: rotate(-43deg);
+  }
+
+  .vinyl-spindle {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 3px;
+    aspect-ratio: 1;
+    border-radius: 9999px;
+    background: #241818;
+    transform: translate(-50%, -50%);
+  }
+}
+
+@keyframes vinyl-spin {
+  to { transform: translateY(-50%) rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vinyl-player[data-playing="true"] .vinyl-record {
+    animation: none;
+  }
+}
 
 @layer base {
   :root {

@@ -1,6 +1,6 @@
-import { lazy, Suspense, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { Cloud, ExternalLink, FileText, ShieldCheck, Volume2, VolumeX } from "lucide-react";
+import { Cloud, ExternalLink, FileText, ShieldCheck } from "lucide-react";
 import defenseImage from "@/assets/defense.jpeg";
 import Footer from "@/components/Footer";
 import { siteConfig } from "@/lib/site";
@@ -22,13 +22,12 @@ const specialties = [
 ];
 
 const coreSkills = [
-  "HTML5",
-  "CSS",
-  "JavaScript",
   "TypeScript",
-  "SQL Queries",
-  "Rust",
+  "JavaScript",
+  "Kotlin",
+  "Python",
   "C++",
+  "C#",
 ];
 
 const frameworks = [
@@ -42,11 +41,52 @@ const frameworks = [
   "Linux",
 ];
 
+function GraffitiDivider({ word, placement = "left" }: { word: string; placement?: "left" | "right" | "center" }) {
+  return (
+    <div aria-hidden="true" className={`graffiti-divider graffiti-divider--${placement} relative z-10 flex min-h-24 items-center overflow-visible bg-[#fff4c4] px-5 py-5 sm:min-h-32 sm:px-10 sm:py-7 lg:min-h-44 lg:py-10`}>
+      <span
+        className="graffiti-divider__word"
+        style={{
+          left: placement === "left" ? "5%" : placement === "right" ? "95%" : "50%",
+          transform: placement === "left"
+            ? "translateX(0) rotate(-4deg)"
+            : placement === "right"
+              ? "translateX(-100%) rotate(-4deg)"
+              : "translateX(-50%) rotate(-4deg)",
+        }}
+      >
+        {word}
+      </span>
+    </div>
+  );
+}
+
 export default function Index() {
   const firstName = siteConfig.name.split(" ")[0] ?? siteConfig.name;
   const portfolioLabel = siteConfig.role.replace(/-/g, " ");
   const musicRef = useRef<HTMLAudioElement>(null);
   const [isMusicPlaying, setIsMusicPlaying] = useState(false);
+
+  useEffect(() => {
+    if (!import.meta.env.DEV || typeof FontFace === "undefined") return;
+
+    const previewFont = new FontFace(
+      "GraenMetalTrial",
+      "url('/src/assets/local-fonts/GraenMetalRegular-trial.otf')",
+    );
+    let mounted = true;
+
+    void previewFont.load().then((loadedFont) => {
+      if (mounted) document.fonts.add(loadedFont);
+    }).catch(() => {
+      // The local demo font is optional and intentionally not present in clean checkouts.
+    });
+
+    return () => {
+      mounted = false;
+      document.fonts.delete(previewFont);
+    };
+  }, []);
 
   const toggleMusic = () => {
     const music = musicRef.current;
@@ -63,34 +103,41 @@ export default function Index() {
   };
 
   return (
-    <div className="relative min-h-screen text-zinc-950">
+    <div className="relative isolate min-h-screen text-zinc-950">
       <audio ref={musicRef} src="/background-music.mp3" loop preload="metadata" />
       <button
         type="button"
         onClick={toggleMusic}
         aria-pressed={isMusicPlaying}
         aria-label={isMusicPlaying ? "Pause background music" : "Play background music"}
-        className="fixed bottom-5 right-5 z-30 inline-flex items-center gap-2 border border-white/20 bg-black/70 px-4 py-3 text-[0.68rem] font-medium uppercase tracking-[0.16em] text-white backdrop-blur-md transition-transform hover:-translate-y-0.5 sm:bottom-7 sm:right-7"
+        aria-describedby="music-control-hint"
+        data-playing={isMusicPlaying}
+        className="vinyl-player fixed bottom-5 right-5 z-30 h-[4.75rem] w-[5.5rem] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#fff19b] sm:bottom-7 sm:right-7 sm:h-[5.25rem] sm:w-[6rem]"
       >
-        {isMusicPlaying ? (
-          <Volume2 className="h-4 w-4" aria-hidden="true" />
-        ) : (
-          <VolumeX className="h-4 w-4" aria-hidden="true" />
-        )}
-        {isMusicPlaying ? "Sound on" : "Play sound"}
+        <span aria-hidden="true" className="vinyl-record">
+          <span className="vinyl-label">
+            <span className="vinyl-label-name">ROS</span>
+            <span className="vinyl-spindle" />
+          </span>
+        </span>
+        <span aria-hidden="true" className="vinyl-tonearm-pivot" />
+        <span aria-hidden="true" className="vinyl-tonearm" />
       </button>
-      <Suspense fallback={<div className="pointer-events-none fixed inset-0 -z-10 bg-black" />}>
+      <span id="music-control-hint" className="sr-only">
+        {isMusicPlaying ? "Music is playing. Activate to pause." : "Music is paused. Activate to play."}
+      </span>
+      <Suspense fallback={<div className="pointer-events-none fixed inset-0 z-0 bg-black" />}>
         <Scene3D />
       </Suspense>
-      <main>
+      <main className="relative z-10">
         <section id="top" className="relative min-h-screen overflow-hidden bg-black">
           <img
             src={defenseImage}
             alt={siteConfig.name}
-            className="absolute inset-0 h-full w-full object-cover object-center grayscale contrast-110"
+            className="absolute inset-0 h-full w-full object-cover object-center contrast-105"
           />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/35 via-black/15 to-black/45" />
-          <div className="pointer-events-none absolute inset-0 bg-black/25 mix-blend-multiply" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#251317]/55 via-[#251317]/15 to-[#160d17]/75" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#ed9a68]/20 via-transparent to-[#fff19b]/15 mix-blend-screen" />
 
           <div className="relative z-10 flex min-h-screen w-full flex-col">
             <header className="px-5 py-5 sm:px-8 sm:py-6">
@@ -113,7 +160,7 @@ export default function Index() {
 
                 <div className="flex flex-wrap items-center gap-3">
                   <a
-                    href="/Godwin-Okafor-Resume.docx"
+                    href="/Godwin-Okafor-Resume.pdf"
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex w-fit items-center gap-2 border border-white/25 bg-white/10 px-5 py-3 text-[0.72rem] font-medium text-white backdrop-blur-sm transition-transform hover:-translate-y-0.5"
@@ -142,14 +189,14 @@ export default function Index() {
                   {siteConfig.location}
                 </p>
                 <h1 className="max-w-5xl text-4xl font-medium uppercase leading-none tracking-[-0.06em] text-white sm:text-6xl lg:text-[7rem]">
-                  Full Stack Developer
+                  Full-Stack & Systems Programmer
                 </h1>
               </motion.div>
             </div>
           </div>
         </section>
 
-        <section id="about" className="bg-[#f5f4f1]/80 px-5 py-10 text-black backdrop-blur-md sm:px-8 sm:py-12">
+        <section id="about" className="relative z-10 bg-[#fff4c4] px-4 py-12 text-[#2a1b1c] sm:px-8 sm:py-20">
           <motion.div
             className="mx-auto grid w-full max-w-6xl gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16"
             initial={{ opacity: 0, y: 28 }}
@@ -157,14 +204,14 @@ export default function Index() {
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="space-y-8 text-[0.72rem] leading-6 text-black/60">
+            <div className="space-y-8 text-[0.72rem] leading-6 text-[#2a1b1c]/70">
               <div className="max-w-sm">
-                <p className="text-sm font-semibold uppercase tracking-[0.18em] text-black/85">
+                <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#6b332d]">
                   {siteConfig.name}
                 </p>
                 <p>{portfolioLabel}</p>
                 <p>{siteConfig.location}</p>
-                <p className="mt-5 text-sm leading-7 text-black/70">{siteConfig.about.body}</p>
+                <p className="mt-5 text-sm leading-7 text-[#2a1b1c]/80">{siteConfig.about.body}</p>
               </div>
 
               <div className="grid gap-1">
@@ -176,15 +223,15 @@ export default function Index() {
 
             <div className="flex flex-col justify-between">
               <div>
-                <p className="mb-3 text-[0.68rem] font-medium uppercase tracking-[0.35em] text-black/45">
+                <p className="mb-3 text-[0.68rem] font-medium uppercase tracking-[0.35em] text-[#985a37]">
                   {siteConfig.hero.eyebrow}
                 </p>
 
-                <h2 className="max-w-3xl text-3xl font-medium leading-tight tracking-[-0.05em] text-black sm:text-5xl lg:text-[3.5rem]">
+                <h2 className="max-w-3xl text-3xl font-medium leading-tight tracking-[-0.05em] text-[#2a1b1c] sm:text-5xl lg:text-[3.5rem]">
                   {siteConfig.hero.heading}
                 </h2>
 
-                <p className="mt-5 max-w-3xl text-sm leading-7 text-black/72 sm:text-base">
+                <p className="mt-5 max-w-3xl text-sm leading-7 text-[#2a1b1c]/80 sm:text-base">
                   {siteConfig.hero.body}
                 </p>
               </div>
@@ -192,7 +239,7 @@ export default function Index() {
               <div id="contact" className="mt-8 flex flex-wrap gap-4">
                 <a
                   href={`mailto:${siteConfig.contactEmail}`}
-                  className="inline-flex items-center bg-black px-5 py-3 text-sm font-medium text-white transition-transform duration-500 hover:-translate-y-0.5"
+                  className="inline-flex items-center bg-[#2a1b1c] px-5 py-3 text-sm font-medium text-[#fff8e6] transition-colors duration-300 hover:bg-[#6b332d]"
                 >
                   Start a project
                 </a>
@@ -201,35 +248,30 @@ export default function Index() {
           </motion.div>
         </section>
 
-        <section id="projects" className="py-16">
-          <motion.div
-            className="mx-auto w-full max-w-6xl px-5 sm:px-8 lg:px-10"
-            initial={{ opacity: 0, y: 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <div className="mb-10 max-w-2xl text-white">
-              <p className="mb-3 text-[0.72rem] font-medium uppercase tracking-[0.35em] text-white/45">
+        <GraffitiDivider word="Selected work" placement="right" />
+
+        <section id="projects" className="relative z-10 bg-[#fff4c4] px-4 py-16 text-[#2a1b1c] sm:px-8 sm:py-28">
+          <div className="mx-auto w-full max-w-6xl lg:px-2">
+            <div className="mb-12 max-w-2xl">
+              <p className="mb-3 text-[0.68rem] font-semibold uppercase tracking-[0.3em] text-[#985a37]">
                 Selected Work
               </p>
-              <h2 className="text-3xl font-medium tracking-[-0.04em] sm:text-5xl">
-                Projects built with product thinking and strong execution.
+              <h2 className="text-3xl font-medium tracking-[-0.04em] text-[#2a1b1c] sm:text-5xl">
+                Product builds across marketplaces, SaaS, and digital experiences.
               </h2>
-              <p className="mt-4 text-sm leading-7 text-white/65 sm:text-base">
-                A few recent products and experiments across marketplaces, SaaS, and
-                learning platforms.
+              <p className="mt-4 text-sm leading-7 text-[#2a1b1c]/65 sm:text-base">
+                A selection of client and product work.
               </p>
             </div>
 
-            <div className="divide-y divide-white/10">
+            <div className="grid gap-5 md:grid-cols-2 md:gap-8 xl:gap-10">
               {siteConfig.projects.map((project) => (
                 <article
                   key={project.title}
-                  className="grid gap-6 py-8 first:pt-0 last:pb-0 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-center lg:gap-10"
+                  className="group overflow-hidden rounded-2xl border border-[#6b332d]/10 bg-[#fffaf0] shadow-[0_12px_32px_rgba(36,24,24,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_42px_rgba(36,24,24,0.12)]"
                 >
                   <div
-                    className={`flex h-72 items-center justify-center overflow-hidden lg:h-80 ${
+                    className={`flex h-52 items-center justify-center overflow-hidden sm:h-72 ${
                       project.image
                         ? project.imageFit === "cover"
                           ? `${project.imageBg || "bg-white/5"} p-0`
@@ -279,28 +321,28 @@ export default function Index() {
                     )}
                   </div>
 
-                  <div className="lg:max-w-xl">
+                  <div className="p-5 sm:p-7">
                     <div className="flex flex-wrap gap-2">
                       {project.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="px-3 py-1 text-[0.65rem] font-medium uppercase tracking-[0.2em] text-white/60"
+                          className="rounded-full bg-[#f1e2bd] px-3 py-1 text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-[#6b332d]"
                         >
                           {tag}
                         </span>
                       ))}
                     </div>
 
-                    <div className="mt-5 flex items-start justify-between gap-4">
+                    <div className="mt-3 flex items-start justify-between gap-4">
                       <div>
-                        <h3 className="text-2xl font-medium tracking-[-0.03em] text-white sm:text-[2rem]">
+                        <h3 className="break-words text-2xl font-medium tracking-[-0.03em] text-[#2a1b1c] sm:text-[2rem]">
                           {project.title}
                         </h3>
-                        <p className="mt-3 max-w-xl text-sm leading-7 text-white/65">
+                        <p className="mt-3 max-w-xl text-sm leading-7 text-[#2a1b1c]/70">
                           {project.description}
                         </p>
                         {project.note ? (
-                          <p className="mt-2 text-xs leading-6 text-white/45">{project.note}</p>
+                          <p className="mt-2 text-xs leading-6 text-[#2a1b1c]/55">{project.note}</p>
                         ) : null}
                       </div>
 
@@ -309,7 +351,7 @@ export default function Index() {
                           href={project.demoUrl}
                           target={project.demoUrl.startsWith("http") ? "_blank" : undefined}
                           rel={project.demoUrl.startsWith("http") ? "noreferrer" : undefined}
-                          className="inline-flex h-11 w-11 shrink-0 items-center justify-center border border-white/10 text-white transition-colors hover:text-white/70"
+                          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#2a1b1c] text-[#fff8e6] transition-colors hover:bg-[#6b332d]"
                           aria-label={`Open ${project.title}`}
                         >
                           <ExternalLink className="h-4 w-4" />
@@ -320,11 +362,71 @@ export default function Index() {
                 </article>
               ))}
             </div>
-          </motion.div>
+          </div>
         </section>
 
-        <section className="pb-16">
-          <div className="bg-white/80 px-6 py-10 text-black backdrop-blur-md sm:px-8 sm:py-12">
+        <GraffitiDivider word="After hours" placement="center" />
+
+        <section id="side-projects" className="relative z-10 bg-[#fff4c4] px-3 py-5 text-[#2a1b1c] sm:px-8 sm:py-10">
+          <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-8 sm:py-12">
+            <motion.div
+              className="mx-auto max-w-6xl"
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <p className="mb-3 text-[0.72rem] font-medium uppercase tracking-[0.35em] text-[#985a37]">
+                Independent & Open Source
+              </p>
+              <h2 className="text-3xl font-medium tracking-[-0.04em] sm:text-5xl">
+                Side Projects
+              </h2>
+
+              <div className="mt-8">
+                {siteConfig.sideProjects.map((project) => (
+                  <article
+                    key={project.title}
+                    className="grid gap-4 border-t border-[#2a1b1c]/15 py-6 first:border-t-0 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start sm:gap-8"
+                  >
+                    <div className="min-w-0">
+                      <h3 className="break-words text-lg font-medium text-[#2a1b1c] sm:text-xl">{project.title}</h3>
+                      <p className="mt-2 max-w-3xl text-sm leading-7 text-[#2a1b1c]/75">
+                        {project.description}
+                      </p>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2 sm:justify-end">
+                      {project.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="bg-[#f1e2bd] px-2.5 py-1.5 text-[0.58rem] font-semibold uppercase tracking-[0.1em] text-[#6b332d] sm:px-3 sm:text-[0.62rem] sm:tracking-[0.14em]"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                      {project.repoUrl ? (
+                        <a
+                          href={project.repoUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="ml-1 inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#2a1b1c] text-[#fff8e6] transition-colors hover:bg-[#6b332d]"
+                          aria-label={`Open ${project.title} repository`}
+                        >
+                          <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                        </a>
+                      ) : null}
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </motion.div>
+          </div>
+        </section>
+
+        <GraffitiDivider word="The experience" placement="left" />
+
+        <section id="experience" className="relative z-10 bg-[#fff4c4] px-3 py-5 text-[#2a1b1c] sm:px-8 sm:py-10">
+          <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-8 sm:py-12">
             <motion.div
               className="mx-auto max-w-6xl"
               initial={{ opacity: 0, y: 28 }}
@@ -332,7 +434,7 @@ export default function Index() {
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
             >
-              <p className="mb-3 text-[0.72rem] font-medium uppercase tracking-[0.35em] text-black/45">
+              <p className="mb-3 text-[0.72rem] font-medium uppercase tracking-[0.35em] text-[#985a37]">
                 Experience & Skills
               </p>
               <h2 className="text-3xl font-medium tracking-[-0.04em] sm:text-5xl">
@@ -353,7 +455,7 @@ export default function Index() {
                       >
                         <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                           <div>
-                            <h3 className="text-xl font-medium text-black">{experience.role}</h3>
+                            <h3 className="break-words text-lg font-medium text-black sm:text-xl">{experience.role}</h3>
                             <p className="text-sm text-black/65">{experience.company}</p>
                           </div>
                           <p className="text-xs font-medium uppercase tracking-[0.2em] text-black/45">
@@ -374,14 +476,14 @@ export default function Index() {
                   </p>
 
                   <div className="mt-6">
-                    <p className="text-xs font-medium uppercase tracking-[0.25em] text-black/45">
-                      Languages
+                    <p className="text-xs font-medium uppercase tracking-[0.2em] text-black/45 sm:tracking-[0.25em]">
+                      Programming Languages
                     </p>
-                    <div className="mt-4 flex flex-wrap gap-3">
+                    <div className="mt-4 flex flex-wrap gap-2 sm:gap-3">
                       {coreSkills.map((skill) => (
                         <span
                           key={skill}
-                          className="bg-black/5 px-4 py-2 text-sm font-medium text-black"
+                          className="bg-black/5 px-3 py-2 text-[0.8rem] font-medium text-black sm:px-4 sm:text-sm"
                         >
                           {skill}
                         </span>
@@ -393,11 +495,11 @@ export default function Index() {
                     <p className="text-xs font-medium uppercase tracking-[0.25em] text-black/45">
                       Frameworks & Tools
                     </p>
-                    <div className="mt-4 flex flex-wrap gap-3">
+                    <div className="mt-4 flex flex-wrap gap-2 sm:gap-3">
                       {frameworks.map((framework) => (
                         <span
                           key={framework}
-                          className="px-4 py-2 text-sm font-medium text-black ring-1 ring-black/15"
+                          className="px-3 py-2 text-[0.8rem] font-medium text-black ring-1 ring-black/15 sm:px-4 sm:text-sm"
                         >
                           {framework}
                         </span>
@@ -409,6 +511,8 @@ export default function Index() {
             </motion.div>
           </div>
         </section>
+
+        <GraffitiDivider word="Keep in touch" placement="right" />
       </main>
 
       <Footer />
