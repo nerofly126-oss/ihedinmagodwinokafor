@@ -16,7 +16,11 @@ dist-ssr
 .claude/
 .workspace/
 
+
+src/assets/local-fonts/GraenMetalRegular-trial.otf
+
 # Editor directories and files
+.vscode/*
 !.vscode/extensions.json
 .idea
 .DS_Store
@@ -26,4 +30,4 @@ dist-ssr
 *.sln
 *.sw?
 .vercel
-config.bat
+.env*
