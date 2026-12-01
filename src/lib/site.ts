@@ -41,6 +41,18 @@ export const siteConfig = {
   },
   projects: [
     {
+      title: "Nero Bot",
+      description:
+        "A creative portfolio for visual experiments, useful ideas, and digital work, shaped around an expressive editorial design.",
+      tags: ["Portfolio", "React", "TanStack Start"],
+      color: "from-primary/10 to-accent/5",
+      image: "/nero-bot-project.svg",
+      imageFit: "cover",
+      imageBg: "bg-[#f7f0e3]",
+      repoUrl: "https://github.com/nerofly126-oss/nero-bot-portfolio",
+      note: "",
+    },
+    {
       title: "TessaVault",
       description:
         "A secondary cloud storage platform for keeping important files secure, accessible, and backed up.",
