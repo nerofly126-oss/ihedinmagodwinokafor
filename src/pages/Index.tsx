@@ -265,17 +265,24 @@ export default function Index() {
             </div>
 
             <div className="grid gap-5 md:grid-cols-2 md:gap-8 xl:gap-10">
-              {siteConfig.projects.map((project) => (
+              {siteConfig.projects.map((project) => {
+                const image = "image" in project ? project.image : undefined;
+                const imageFit = "imageFit" in project ? project.imageFit : undefined;
+                const imageBg = "imageBg" in project ? project.imageBg : undefined;
+                const demoUrl = "demoUrl" in project ? project.demoUrl : undefined;
+                const repoUrl = "repoUrl" in project ? project.repoUrl : undefined;
+
+                return (
                 <article
                   key={project.title}
                   className="group overflow-hidden rounded-2xl border border-[#6b332d]/10 bg-[#fffaf0] shadow-[0_12px_32px_rgba(36,24,24,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_42px_rgba(36,24,24,0.12)]"
                 >
                   <div
                     className={`flex h-52 items-center justify-center overflow-hidden sm:h-72 ${
-                      project.image
-                        ? project.imageFit === "cover"
-                          ? `${project.imageBg || "bg-white/5"} p-0`
-                          : `${project.imageBg || "bg-white/5"} p-8`
+                      image
+                        ? imageFit === "cover"
+                          ? `${imageBg || "bg-white/5"} p-0`
+                          : `${imageBg || "bg-white/5"} p-8`
                         : `bg-gradient-to-br ${project.color}`
                     }`}
                   >
@@ -303,12 +310,12 @@ export default function Index() {
                           </div>
                         </div>
                       </div>
-                    ) : project.image ? (
+                    ) : image ? (
                       <img
-                        src={project.image}
+                        src={image}
                         alt={project.title}
                         className={
-                          project.imageFit === "cover"
+                          imageFit === "cover"
                             ? "h-full w-full object-cover"
                             : "h-full w-full object-contain"
                         }
@@ -346,11 +353,11 @@ export default function Index() {
                         ) : null}
                       </div>
 
-                      {project.demoUrl ? (
+                      {demoUrl || repoUrl ? (
                         <a
-                          href={project.demoUrl}
-                          target={project.demoUrl.startsWith("http") ? "_blank" : undefined}
-                          rel={project.demoUrl.startsWith("http") ? "noreferrer" : undefined}
+                          href={demoUrl || repoUrl}
+                          target={(demoUrl || repoUrl).startsWith("http") ? "_blank" : undefined}
+                          rel={(demoUrl || repoUrl).startsWith("http") ? "noreferrer" : undefined}
                           className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#2a1b1c] text-[#fff8e6] transition-colors hover:bg-[#6b332d]"
                           aria-label={`Open ${project.title}`}
                         >
@@ -360,7 +367,8 @@ export default function Index() {
                     </div>
                   </div>
                 </article>
-              ))}
+                );
+              })}
             </div>
           </div>
         </section>
